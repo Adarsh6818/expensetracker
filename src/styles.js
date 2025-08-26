@@ -1,6 +1,11 @@
 import { makeStyles } from "@mui/styles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme) => {
+    
+    console.log("theme: ", theme)
+    return({
+
+    
   desktop: {
     [theme.breakpoints.up("sm")]: {
       display: "none",
@@ -27,6 +32,10 @@ const useStyles = makeStyles((theme) => ({
       margin: theme.spacing(2),
     },
   },
-}));
+}
+)
+}
+)
+;
 
 export default useStyles;
