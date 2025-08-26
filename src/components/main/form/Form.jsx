@@ -16,13 +16,15 @@ const Form = () => {
 
   return (
     <Grid container spacing={2}>
+
       <Grid size={{ xs: 12 }}>
         <Typography alignItems="center" variant="subtitle2" gutterBottom>
           ...
         </Typography>
       </Grid>
+
       <Grid size={{ xs: 6 }}>
-        <FormControl fullwidth>
+        <FormControl fullWidth>
           <InputLabel>Type</InputLabel>
           <Select>
             <MenuItem value="Income">Income</MenuItem>
@@ -30,8 +32,9 @@ const Form = () => {
           </Select>
         </FormControl>
       </Grid>
+
       <Grid size={{ xs: 6 }}>
-        <FormControl fullwidth>
+        <FormControl fullWidth>
           <InputLabel>Category</InputLabel>
           <Select>
             <MenuItem value="business">Business</MenuItem>
@@ -39,20 +42,24 @@ const Form = () => {
           </Select>
         </FormControl>
       </Grid>
+
       <Grid size={{ xs: 6 }}>
         <TextField type="number" label="Amount" fullWidth slotProps={{ inputLabel: { shrink: true } }}/>
       </Grid>
+
       <Grid size={{ xs: 6 }}>
         <TextField type="date" label="Date" fullWidth slotProps={{ inputLabel: { shrink: true } }}/>
       </Grid>
+
       <Button
         className={classes.button}
         variant="outlined"
         color="primary"
-        fullwidth
+        fullWidth
       >
         Create
       </Button>
+      
     </Grid>
   );
 };
