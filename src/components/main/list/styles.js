@@ -4,15 +4,19 @@ import { red, green } from '@mui/material/colors';
 const useStyles = makeStyles((theme) => ({
    avatarIncome: {
     color: '#fff',
-    backgroundColor: green[500],
+    backgroundColor: green[400]
   },
   avatarExpense: {
-    color: '#AA4A44', 
-    backgroundColor: red[500],
+    color: '#fff',
+    backgroundColor: red[400]
   },
   list: {
     maxHeight: '150px',
-    overflow: 'auto',
+    overflowY: 'scroll',
+  scrollbarWidth: 'none',      /* Firefox */
+  // '&::-webkit-scrollbar': {    /* Chrome, Safari */
+  //   display: 'none',
+  // },
   },
   }));
 

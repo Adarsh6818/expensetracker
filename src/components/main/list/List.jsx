@@ -6,13 +6,20 @@ import {
   ListItemText,
   Avatar,
   IconButton,
-  Slide
+  Slide,
+  ListItemSecondaryAction,
 } from "@mui/material";
-import { Delete, MoneyOff } from "@mui/icons-material";
+import { green, red } from "@mui/material/colors";
+import MoneyOffIcon from "@mui/icons-material/MoneyOff";
+import DeleteIcon from "@mui/icons-material/Delete";
 import useStyles from "./styles";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 const List = () => {
+  const theme = createTheme();
+
   const classes = useStyles();
+  console.log("Adarsh: ", classes);
 
   const transactions = [
     {
@@ -20,48 +27,77 @@ const List = () => {
       type: "Income",
       category: "salary",
       amount: 5,
-      date: new Date(),
+      date: "Wed Aug 27",
+    },
+    {
+      id: 2,
+      type: "Expense",
+      category: "Pets",
+      amount: 50,
+      date: "Wed Aug 28",
+    },
+    {
+      id: 3,
+      type: "Income",
+      category: "salary",
+      amount: 5,
+      date: "Wed Aug 27",
     },
   ];
 
   return (
-    <MUIList dense={false} className={classes.list}>
-      {transactions.map((transaction) => (
-        <Slide direction="down" key={transaction.id}>
-          <ListItem
-            secondaryAction={
-            
-              <IconButton edge="end" aria-label="delete" onClick="">
-                + <Delete />+{console.log("Adarsh: ", transaction)}
-              </IconButton>
-            }
+    <ThemeProvider theme={theme}>
+      <MUIList dense={false} className={classes.list}>
+        {transactions.map((transaction) => (
+          <Slide
+            direction="down"
+            in
+            mountOnEnter
+            unmountOnExit
+            key={transaction.id}
           >
-            <ListItemAvatar>
-              <Avatar
-                className={
-                  transaction.type === "Income"
-                    ? classes.avatarIncome
-                    : classes.avatarExpense
-                }
-              >
-                <MoneyOff />
-              </Avatar>
-            </ListItemAvatar>
+            <ListItem
+            // secondaryAction={
 
-            <ListItemText 
-              primary={transaction.category}
-              secondary={`Hello ${transaction.amount} - ${transaction.date}`}
-            />
+            //   <IconButton edge="end" aria-label="delete" onClick="">
+            //     + <Delete />+{console.log("Adarsh: ", transaction)}
+            //   </IconButton>
+            // }
+            >
+              <ListItemAvatar>
+                <Avatar
+                  sx={{
+                    bgcolor: transaction.type === "Income" ? green[400] : red[400],
+                    color: "#fff",
+                  }}
+                >
+                  <MoneyOffIcon />
+                </Avatar>
+              </ListItemAvatar>
 
-            {/* <ListItemSecondaryAction>
-              <IconButton edge='end' aria-label='delete' onClick="">
-                <Delete />
-              </IconButton>
-            </ListItemSecondaryAction>  */}
-          </ListItem>
-        </Slide>
-      ))}
-    </MUIList>
+              <ListItemText
+                primary={transaction.category}
+                secondary={`$${transaction.amount} - ${transaction.date}`}
+              />
+
+              {/* <ListItemButton>
+     <ListItemText primary="John Doe" />
+   </ListItemButton> */}
+
+              <ListItemSecondaryAction>
+                <IconButton
+                  edge="end"
+                  aria-label="delete"
+                  onClick={() => console.log("delete clicked")}
+                >
+                  <DeleteIcon />
+                </IconButton>
+              </ListItemSecondaryAction>
+            </ListItem>
+          </Slide>
+        ))}
+      </MUIList>
+    </ThemeProvider>
   );
 };
 

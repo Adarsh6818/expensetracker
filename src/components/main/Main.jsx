@@ -36,9 +36,9 @@ const Main = () => {
         <Form />
       </CardContent>
 
-      <CardContent className={classes.cardContent}>
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6 }}>
+      <CardContent className={classes.cartContent} >
+        <Grid container spacing={2} >
+          <Grid xs={12} sm={6} style={{ width: "100%" }}>
             <List />
           </Grid>
         </Grid>
